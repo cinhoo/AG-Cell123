@@ -1,8 +1,1 @@
-{
-  "project_id": "appgprj_6ab010c70acc819183f017ec0bb175e9",
-  "d1": null,
-  "r2": null,
-  "static": {
-    "directory": "out"
-  }
-}
+{"project_id":"appgprj_6ab010c70acc819183f017ec0bb175e9","d1":"DB","r2":"BUCKET"}
