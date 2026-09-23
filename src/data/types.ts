@@ -6,7 +6,7 @@ export type PhoneModel = {
   connectivity: string; faceId: string; esim: string; source: string;
 };
 export type Product = PhoneModel & {
-  sku: string; storage: number; condition: Condition; battery: number; price: number;
+  canEdit?: boolean; hasDraft?: boolean; sku: string; storage: number; condition: Condition; battery: number; price: number;
   addedAt: string; cosmetic: string; marks: string; parts: string; box: boolean;
   status?: string; quantity?: number; installments?: number; installmentValue?: number;
   description?: string; warranty?: string; demo?: boolean; updatedAt?: string; soldAt?: string;

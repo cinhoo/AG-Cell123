@@ -1,4 +1,5 @@
 "use client";
+import {useStoreSettings} from '@/hooks/use-store-settings';
 import { BatteryFull } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { generateWhatsAppLink } from "@/src/config/company";
@@ -7,6 +8,7 @@ import type { Product } from "@/src/data/types";
 
 export function WhatsAppIcon() { return <span aria-hidden="true" className="whatsapp-icon" />; }
 export function ProductCard({product,onDetails,index=0}: {product:Product;onDetails:(product:Product)=>void;index?:number}) {
+ const settings=useStoreSettings();
  return (
   <article className="product-card" style={{animationDelay:Math.min(index,5)*45+"ms"}} data-sku={product.sku}>
    <div className="card-image-area">
@@ -23,7 +25,7 @@ export function ProductCard({product,onDetails,index=0}: {product:Product;onDeta
     <p className="installments">ou até {product.installments||12}x de {formatMoney(product.installmentValue||product.price/(product.installments||12))}</p>
     <div className="card-actions">
      <Button type="button" className="catalog-outline" onClick={()=>onDetails(product)} aria-label={"Detalhes do " + product.name + " " + storageLabel(product.storage)}>Detalhes</Button>
-     <Button asChild className="catalog-gold"><a href={generateWhatsAppLink(product)} target="_blank" rel="noopener noreferrer" aria-label={"Contatar loja sobre " + product.name + " " + storageLabel(product.storage)}><WhatsAppIcon />Contatar loja</a></Button>
+     <Button asChild className="catalog-gold"><a href={generateWhatsAppLink(product,settings.whatsapp)} target="_blank" rel="noopener noreferrer" aria-label={"Contatar loja sobre " + product.name + " " + storageLabel(product.storage)}><WhatsAppIcon />Contatar loja</a></Button>
     </div>
    </div>
   </article>
