@@ -22,13 +22,13 @@ export async function rateLimit(request:Request,scope:string,max:number,seconds:
 function sessionToken(request:Request){return /(?:^|;\s*)ag_session=([a-f0-9]{64})(?:;|$)/.exec(request.headers.get("cookie")||"")?.[1];}
 export async function currentAdmin(request:Request){
  const token=sessionToken(request);if(!token)return null;
- return database().prepare("SELECT a.id,a.email,a.must_change,a.role FROM admin_sessions s JOIN administrators a ON a.id=s.admin_id WHERE s.token_hash=? AND s.expires_at>? AND a.active=1").bind(await digest(token),Date.now()).first<{id:string;email:string;must_change:number;role:'admin'|'seller'}>();
+ return database().prepare("SELECT a.id,a.email,a.must_change FROM admin_sessions s JOIN administrators a ON a.id=s.admin_id WHERE s.token_hash=? AND s.expires_at>?").bind(await digest(token),Date.now()).first<{id:string;email:string;must_change:number}>();
 }
 export async function requireAdmin(request:Request,allowChange=false){const admin=await currentAdmin(request);if(!admin)throw new HttpError(401,"Entre na área da loja para continuar.");if(admin.must_change&&!allowChange)throw new HttpError(403,"Altere a senha temporária para continuar.");return admin;}
 export function cookie(request:Request,token:string,age=28800){return "ag_session="+token+"; Path=/; HttpOnly; SameSite=Strict; Max-Age="+age+(new URL(request.url).protocol==="https:"?"; Secure":"");}
 export async function login(request:Request,email:string,password:string){
  await rateLimit(request,"login",10,900);
- let admin=await database().prepare("SELECT * FROM administrators WHERE email=?").bind(email.toLowerCase()).first<{id:string;email:string;password_hash:string;must_change:number;role:'admin'|'seller';active:number}>();
+ let admin=await database().prepare("SELECT * FROM administrators WHERE email=?").bind(email.toLowerCase()).first<{id:string;email:string;password_hash:string;must_change:number}>();
  const config=bindings();
  // First administrator is provisioned only after verifying the server-only bootstrap hash.
  if(!admin&&email.toLowerCase()===config.ADMIN_EMAIL?.toLowerCase()&&config.ADMIN_PASSWORD_HASH){
@@ -38,10 +38,10 @@ export async function login(request:Request,email:string,password:string){
    admin=await database().prepare("SELECT * FROM administrators WHERE email=?").bind(email.toLowerCase()).first<typeof admin>();
   }
  }
- if(!admin||!admin.active||!await verifyPassword(password,admin.password_hash))throw new HttpError(401,"E-mail ou senha inválidos.");
+ if(!admin||!await verifyPassword(password,admin.password_hash))throw new HttpError(401,"E-mail ou senha inválidos.");
  const token=bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
  await database().batch([database().prepare("DELETE FROM admin_sessions WHERE expires_at<?").bind(Date.now()),database().prepare("INSERT INTO admin_sessions(token_hash,admin_id,expires_at) VALUES (?,?,?)").bind(await digest(token),admin.id,Date.now()+28800000)]);
- return {admin:{id:admin.id,email:admin.email,role:admin.role,mustChange:!!admin.must_change},token};
+ return {admin:{email:admin.email,mustChange:!!admin.must_change},token};
 }
 export async function logout(request:Request){const token=sessionToken(request);if(token)await database().prepare("DELETE FROM admin_sessions WHERE token_hash=?").bind(await digest(token)).run();}
 

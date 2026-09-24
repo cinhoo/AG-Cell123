@@ -47,17 +47,3 @@ Use o Site existente em `.openai/hosting.json`, com os vínculos D1/R2 e migraç
 
 As licenças SIL Open Font License das fontes estão em `public/fonts/`.
 
-## Operação diária e atualização de setembro de 2026
-
-- **Catálogo:** cadastro guiado em quatro etapas, rascunhos persistidos separadamente do anúncio público, prévia, capa e publicação explícita. Duplicar não copia IMEI/serial nem custo. IMEI e serial têm índices únicos no banco.
-- **Excel:** `public/downloads/ag-cell-cadastro.xlsx`, com instruções, listas e exemplo. Substitua a linha demonstrativa. Importe até 100 linhas por arquivo de 5 MB. A prévia expira em uma hora, aceita importação parcial, bloqueia fórmulas/macros e registra responsável/arquivo/data. Itens ficam incompletos aguardando fotos. O relatório de erros é CSV, protegido contra fórmulas.
-- **Loja e segurança:** endereço, horários, CNPJ, redes sociais, WhatsApp, usuários, exportação JSON, retenção e últimas 200 atividades. Endereço e redes não configurados ficam ocultos. A exportação é dos dados e metadados; não inclui os binários de imagens e não substitui um backup completo do armazenamento R2.
-- **Perfis:** administradores gerenciam todo o estoque, equipe, configurações, exclusões, exportações e auditoria. Vendedores leem o estoque para atendimento, atendem solicitações/demandas e criam/editam somente seus próprios anúncios. Desativar um acesso revoga as sessões. A conta existente é preservada como administradora pela migração.
-- **Proteção por registro:** o D1 usa SQLite e não oferece políticas RLS nativas do PostgreSQL. A autorização por função e proprietário é aplicada no servidor, antes das consultas/mutações. O navegador não possui acesso direto ao banco. RLS nativa exigiria migração para outro backend; não se afirma que exista RLS nativa neste projeto.
-- **Dados privados:** identificadores, custo, fornecedor e notas internas ficam em tabela separada e são excluídos da serialização pública. Dados pessoais são mascarados inicialmente nas telas, com revelação explícita por usuário autenticado. Os retornos administrativos autorizados ainda contêm dados completos para atendimento; mascaramento visual não equivale a anonimização.
-- **Retenção:** padrão de 180 dias, ajustável de 30 a 730 dias. A loja deve usar “Revisar e aplicar retenção”; a remoção é confirmada e inclui fotos das solicitações vencidas. Não há tarefa agendada de exclusão automática. Prévias de importação com mais de sete dias têm seu conteúdo limpo nessa rotina, preservando o histórico do arquivo/usuário.
-- **Uploads:** limite por arquivo, MIME e estrutura JPG/PNG/WebP, dimensões máximas, assinatura e terminação/container; sem SVG. Não é um serviço antivírus. Respostas de imagem usam tipo fixo, `nosniff` e CSP restritiva.
-- **Hero:** imagens oficiais e fontes em `public/images/hero/sources.json`; enquadramento e reflexos em CSS, sem gerar aparelhos conceituais.
-
-As integrações externas de recuperação de senha e consulta TAC continuam dependendo das respectivas chaves secretas. Nenhuma credencial de produção foi alterada nesta atualização.
-

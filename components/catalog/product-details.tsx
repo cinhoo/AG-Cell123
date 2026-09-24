@@ -1,5 +1,4 @@
 "use client";
-import {useStoreSettings} from '@/hooks/use-store-settings';
 import { useRef, useState } from "react";
 import { ArrowRight, BadgeCheck, Check, ChevronLeft, ChevronRight, Package, ScanFace, ShieldCheck, Smartphone, Sparkles, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -42,7 +41,6 @@ function Gallery({product}:{product:Product}) {
 }
 
 export function ProductDetails({products,product,onClose,onSelect,returnFocus}:{products:Product[];product:Product|null;onClose:()=>void;onSelect:(product:Product)=>void;returnFocus:()=>void}) {
- const settings=useStoreSettings();
  const content=useRef<HTMLDivElement>(null);
  const related=product?products.filter(p=>p.sku!==product.sku&&p.id!==product.id).sort((a,b)=>Math.abs(a.price-product.price)-Math.abs(b.price-product.price)).slice(0,3):[];
  const selectRelated=(next:Product)=>{onSelect(next);content.current?.scrollTo({top:0,behavior:"instant"});};
@@ -57,7 +55,7 @@ export function ProductDetails({products,product,onClose,onSelect,returnFocus}:{
      <DialogDescription className="detail-description">{storageLabel(product.storage)} <span aria-hidden="true">·</span> {product.color}</DialogDescription>
      <p className="detail-price">{formatMoney(product.price)}<span>à vista</span></p>
      <p className="installments">ou até {product.installments||12}x de {formatMoney(product.installmentValue||product.price/(product.installments||12))}</p>
-     <Button asChild className="catalog-gold detail-whatsapp"><a href={generateWhatsAppLink(product,settings.whatsapp)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>Contatar loja pelo WhatsApp</a></Button>
+     <Button asChild className="catalog-gold detail-whatsapp"><a href={generateWhatsAppLink(product)} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/>Contatar loja pelo WhatsApp</a></Button>
      <p className="detail-example">{product.demo?"Aparelho de demonstração. ":""}Confirme valor, parcelamento e disponibilidade com a loja.</p>
      {product.description&&<p className="detail-example">{product.description}</p>}
      <div className="detail-included"><h3><Package size={19}/>Itens inclusos</h3><ul>

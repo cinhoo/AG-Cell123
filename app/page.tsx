@@ -1,29 +1,27 @@
 "use client";
 import { ArrowRight, BadgeCheck, Menu, ShieldCheck, Smartphone, X } from "lucide-react";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { DemandForm } from "@/components/trade/demand-form";
 import { TradeForm } from "@/components/trade/trade-form";
 import { AboutContact } from "@/components/trade/about-contact";
 import { Catalog } from "@/components/catalog/catalog";
 import "./refinements.css";
 
-import {OfficialHero} from '@/components/official-hero';
-import './glass.css';
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active,setActive]=useState('inicio');const [scrolled,setScrolled]=useState(false);const headerRef=useRef<HTMLElement>(null);const toggleRef=useRef<HTMLButtonElement>(null);
-  useEffect(()=>{const update=()=>{setScrolled(window.scrollY>24);const ids=['inicio','catalogo','vender-trocar','sobre','contato'];let current='inicio';for(const id of ids){const section=document.getElementById(id);if(section&&section.getBoundingClientRect().top<=150)current=id;}setActive(current);};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update);},[]);
-  useEffect(()=>{if(!menuOpen)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenuOpen(false);toggleRef.current?.focus();}};const outside=(e:PointerEvent)=>{if(!headerRef.current?.contains(e.target as Node))setMenuOpen(false);};const focus=(e:FocusEvent)=>{if(!headerRef.current?.contains(e.target as Node))setMenuOpen(false);};window.addEventListener('keydown',key);window.addEventListener('pointerdown',outside);window.addEventListener('focusin',focus);return()=>{window.removeEventListener('keydown',key);window.removeEventListener('pointerdown',outside);window.removeEventListener('focusin',focus);};},[menuOpen]);
+  const [active,setActive]=useState('inicio');
+  useEffect(()=>{const update=()=>{const ids=['inicio','catalogo','vender-trocar','sobre','contato'];let current='inicio';for(const id of ids){const section=document.getElementById(id);if(section&&section.getBoundingClientRect().top<=150)current=id;}setActive(current);};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update);},[]);
+  useEffect(()=>{if(!menuOpen)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setMenuOpen(false);};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[menuOpen]);
   return (
     <>
-      <header ref={headerRef} className={"site-header z-40 flex items-start justify-between "+(scrolled?"is-scrolled":"")}>
+      <header className="site-header z-40 flex items-start justify-between">
         <a href="#inicio" aria-label="AG CELL — início" className="brand block shrink-0">
           <img src="/logo.png" alt="AG CELL" width="1280" height="1280" />
         </a>
-        <button ref={toggleRef} type="button" className="menu-toggle flex items-center justify-center" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        <button type="button" className="menu-toggle flex items-center justify-center" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         <nav id="navigation" aria-label="Navegação principal" className={"navigation flex items-center " + (menuOpen ? "is-open" : "")}>
           {[['inicio','INÍCIO'],['catalogo','CATÁLOGO'],['vender-trocar','VENDER/TROCAR'],['sobre','SOBRE NÓS'],['contato','CONTATO']].map(([id,label])=><a key={id} href={'#'+id} className={active===id?'active':''} aria-current={active===id?'location':undefined} onClick={()=>setMenuOpen(false)}>{label}</a>)}
-        <a className="navbar-cta" href="#catalogo" onClick={()=>setMenuOpen(false)}>Ver catálogo <ArrowRight size={15}/></a></nav>
+        </nav>
       </header>
     <main>
     <section id="inicio" aria-label="AG CELL" className="campaign relative isolate bg-[#030303] text-white">
@@ -42,9 +40,12 @@ export default function Home() {
           <li className="flex items-center"><BadgeCheck aria-hidden="true" /><span>QUALIDADE GARANTIDA</span></li>
         </ul>
       </div>
-      <div className="product-scene" role="img" aria-label="iPhone Air dourado, iPhone 18 Pro Max preto e iPhone Duo escuro, em composição com imagens oficiais e reflexos">
+      <div className="product-scene" role="img" aria-label="Três iPhones em tons de dourado e titânio, iluminados por luz dourada e refletidos sobre uma superfície escura">
         <div className="product-glow" aria-hidden="true" />
-        <OfficialHero />
+        <div className="phones">
+          <img className="phone-image" src="/iphones.png" width="1280" height="1218" alt="" fetchPriority="high" />
+          <img className="phone-reflection" src="/iphones.png" width="1280" height="1218" alt="" aria-hidden="true" />
+        </div>
       </div>
     </section>
     <Catalog />
