@@ -1,12 +1,4 @@
-import {sqliteTable,text,integer,index} from "drizzle-orm/sqlite-core";
-export const inventory=sqliteTable("inventory",{id:text("id").primaryKey(),payload:text("payload").notNull(),status:text("status").notNull().default("Disponível"),quantity:integer("quantity").notNull().default(1),priceCents:integer("price_cents").notNull(),createdAt:text("created_at").notNull(),updatedAt:text("updated_at").notNull(),soldAt:text("sold_at")},table=>[index("idx_inventory_status").on(table.status)]);
-export const requests=sqliteTable("trade_requests",{id:text("id").primaryKey(),payload:text("payload").notNull(),status:text("status").notNull().default("Nova"),notes:text("notes").notNull().default(""),createdAt:text("created_at").notNull(),updatedAt:text("updated_at").notNull()},table=>[index("idx_requests_status").on(table.status)]);
-export const admins=sqliteTable("administrators",{id:text("id").primaryKey(),email:text("email").notNull().unique(),passwordHash:text("password_hash").notNull(),mustChange:integer("must_change").notNull().default(1),createdAt:text("created_at").notNull()});
-export const sessions=sqliteTable("admin_sessions",{tokenHash:text("token_hash").primaryKey(),adminId:text("admin_id").notNull().references(()=>admins.id,{onDelete:"cascade"}),expiresAt:integer("expires_at").notNull()},table=>[index("idx_sessions_admin").on(table.adminId)]);
-export const media=sqliteTable("media",{id:text("id").primaryKey(),objectKey:text("object_key").notNull().unique(),kind:text("kind").notNull(),requestId:text("request_id").references(()=>requests.id,{onDelete:"cascade"}),mime:text("mime").notNull(),size:integer("size").notNull(),createdAt:text("created_at").notNull()});
-export const limits=sqliteTable("rate_limits",{key:text("key").primaryKey(),attempts:integer("attempts").notNull(),resetAt:integer("reset_at").notNull()});
-export const settings=sqliteTable("store_settings",{key:text("key").primaryKey(),value:text("value").notNull()});
-export const demands=sqliteTable("device_demands",{id:text("id").primaryKey(),payload:text("payload").notNull(),status:text("status").notNull().default("Nova"),notes:text("notes").notNull().default(""),productId:text("product_id").references(()=>inventory.id,{onDelete:"set null"}),createdAt:text("created_at").notNull(),updatedAt:text("updated_at").notNull()});
-export const imeiChecks=sqliteTable("imei_checks",{id:text("id").primaryKey(),sessionHash:text("session_hash").notNull(),imeiHash:text("imei_hash").notNull(),model:text("model").notNull(),payload:text("payload").notNull(),createdAt:text("created_at").notNull()});
-export const resets=sqliteTable("password_resets",{tokenHash:text("token_hash").primaryKey(),adminId:text("admin_id").notNull().references(()=>admins.id,{onDelete:"cascade"}),expiresAt:integer("expires_at").notNull()});
-
+// Intentionally empty by default.
+// Add Drizzle tables here when the site actually needs a database.
+// See examples/d1/db/schema.ts for an opt-in example.
+export {};

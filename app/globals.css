@@ -4,13 +4,11 @@
 @font-face { font-family: Montserrat; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/montserrat-500.ttf') format('truetype'); }
 @font-face { font-family: Montserrat; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/montserrat-600.ttf') format('truetype'); }
 @font-face { font-family: Montserrat; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/montserrat-700.ttf') format('truetype'); }
-@font-face {font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/manrope-variable.ttf') format('truetype')}
-@font-face {font-family:Sora;font-style:normal;font-weight:100 800;font-display:swap;src:url('/fonts/sora-variable.ttf') format('truetype')}
-@theme { --font-sans: Manrope, Arial, Helvetica, sans-serif; }
+@theme { --font-sans: Montserrat, Arial, Helvetica, sans-serif; }
 :root { color-scheme: dark; --background: #030303; --foreground: #fafafa; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #030303; color: #fafafa; font-family: Manrope, Arial, Helvetica, sans-serif; }
+body { margin: 0; background: #030303; color: #fafafa; font-family: Montserrat, Arial, Helvetica, sans-serif; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
 a { text-decoration: none; }
@@ -93,5 +91,3 @@ a:focus-visible, button:focus-visible { outline: 2px solid #f3c76c; outline-offs
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-
-h1,h2,h3,.card-price,.detail-price,.admin-metrics strong,.price-cell{font-family:Sora,Manrope,sans-serif;font-feature-settings:"ss01" on}input,select,textarea,button{font-family:inherit}h2,h3{font-weight:600}p{color:inherit}

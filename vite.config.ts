@@ -48,8 +48,8 @@ export default defineConfig(async () => {
   process.env.MINIFLARE_REGISTRY_PATH ??= ".wrangler/registry";
 
   // Wrangler snapshots its log path while the Cloudflare plugin is imported.
-  // D1 and R2 are available only to the server runtime.
-  const workerPlugins = [
+  // The landing page is a static export and needs no Worker runtime.
+  const workerPlugins = hostingConfig.static ? [] : [
     (await import("@cloudflare/vite-plugin")).cloudflare({
       viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
       inspectorPort: false,
